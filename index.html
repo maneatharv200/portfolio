@@ -648,3 +648,186 @@ $('emailLink').href = 'mailto:' + D.email;
 $('year').textContent = new Date().getFullYear();
 
 /* Projects */
+const FILTERS = ['All', 'AI/ML & Web', 'Systems & C++', 'IoT & Hardware'];
+$('filters').innerHTML = FILTERS.map((f, i) => `<button type="button" class="filter" data-filter="${esc(f)}" aria-pressed="${i === 0}">${esc(f)}</button>`).join('');
+
+function renderProjects(filter) {
+  const all = filter === 'All';
+  const list = D.projects.filter(p => all || p.category === filter);
+  $('grid').innerHTML = list.length ? list.map((p, i) => {
+    const isFeatured = all && i === 0;
+    const isLastOdd = !isFeatured && list.length % 2 === 0 && all && i === list.length - 1;
+    const span = isFeatured || isLastOdd ? 's12 featured' : 's6';
+    return `<article class="card project reveal in ${span}" style="transition-delay:${Math.min(i * 60, 240)}ms">
+      <div class="preview" style="position:relative">${media(p)}</div>
+      <div class="body">
+        <div class="meta"><span>${esc(p.category)}</span><span class="status">${esc(p.status)}</span></div>
+        <h3><button type="button" data-id="${p.id}" aria-haspopup="dialog">${esc(p.title)}</button></h3>
+        <p>${esc(p.summary)}</p>
+        ${chips(p.tech.slice(0, 4))}
+      </div>
+    </article>`;
+  }).join('') : '<div class="card empty"><h3>Nothing here yet</h3><p class="muted">Try another filter.</p></div>';
+  $('filterStatus').textContent = `${list.length} projects shown`;
+}
+$('filters').addEventListener('click', e => {
+  const b = e.target.closest('button');
+  if (!b) return;
+  [...$('filters').children].forEach(x => x.setAttribute('aria-pressed', x === b));
+  renderProjects(b.dataset.filter);
+});
+renderProjects('All');
+
+/* Modal */
+const modal = $('modal');
+let opener = null;
+$('grid').addEventListener('click', e => {
+  const b = e.target.closest('button[data-id]');
+  if (!b) return;
+  const p = D.projects.find(x => x.id === b.dataset.id);
+  opener = b;
+  $('modalMeta').textContent = `${p.category} · ${p.status}`;
+  $('modalTitle').textContent = p.title;
+  const section = (h, html) => html ? `<h4>${h}</h4>${html}` : '';
+  const text = (v, key) => v ? `<p>${esc(v)}</p>` : todo(`projects.${p.id}.${key}`);
+  const links = [['github', 'GitHub'], ['demo', 'Demo'], ['paper', 'Paper']]
+    .map(([k, n]) => p[k] ? ext(p[k], n, 'btn btn-sm btn-dark') : todo(`projects.${p.id}.${k}`)).join('');
+  $('modalBody').innerHTML =
+    `<div class="shot">${media(p)}</div>` +
+    (p.screenshot ? '' : todo(`projects.${p.id}.screenshot`)) +
+    section('Problem', `<p>${esc(p.problem)}</p>`) +
+    section('Architecture / stack', `<p>${esc(p.architecture)}</p>${chips(p.tech)}`) +
+    section('My contribution', text(p.role, 'role')) +
+    section('Metrics / results', `<ul class="list">${p.results.map(r => `<li>${esc(r)}</li>`).join('')}</ul>`) +
+    section('What broke / what I learned', text(p.learned, 'learned')) +
+    `<div class="row" style="margin-top:1.5rem">${links || '<a class="btn btn-sm" href="#contact" data-close>Ask me about this project</a>'}</div>`;
+  modal.showModal();
+  modal.scrollTop = 0;
+  document.body.style.overflow = 'hidden';
+});
+$('closeBtn').addEventListener('click', () => modal.close());
+modal.addEventListener('click', e => {
+  if (e.target === modal) modal.close();
+  if (e.target.closest('[data-close]')) { opener = null; modal.close(); }
+});
+modal.addEventListener('keydown', e => {
+  if (e.key !== 'Tab') return;
+  const f = [...modal.querySelectorAll('button, a[href]')];
+  const first = f[0], last = f[f.length - 1];
+  if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+  else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+});
+modal.addEventListener('close', () => { document.body.style.overflow = ''; opener?.focus(); });
+
+/* Research, skills, experience */
+$('researchList').innerHTML = D.research.map(r => `<article class="card reveal">
+  <span class="tag ${r.type}">${esc(r.label)}</span><h3>${esc(r.title)}</h3>
+  <p class="small">${esc(r.meta)}</p><p class="muted">${esc(r.text)}</p>
+  ${r.url ? `<p>${ext(r.url, 'View')}</p>` : todo('research link: ' + r.title)}</article>`).join('');
+$('skillList').innerHTML = Object.entries(D.skills).map(([k, v], i) => `<div class="card reveal" style="transition-delay:${Math.min(i * 50, 300)}ms"><h3>${esc(k)}</h3>${chips(v)}</div>`).join('');
+$('expList').innerHTML = D.experience.map((x, i) => `<li class="reveal" style="transition-delay:${i * 70}ms"><h3>${esc(x.title)}</h3><p class="small">${esc(x.org)}</p>${x.detail ? `<p class="muted">${esc(x.detail)}</p>` : todo('experience detail')}</li>`).join('');
+
+/* About */
+const CAMERA = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="3"/><path d="M8 7l1.5-3h5L16 7"/><circle cx="12" cy="13.5" r="3.5"/></svg>';
+function photo(key, label, cls = '') {
+  const fallback = `<div class="small">${CAMERA}${esc(label)}${todo('photos.' + key)}</div>`;
+  const fig = document.createElement('figure');
+  fig.className = 'photo ' + cls;
+  if (D.photos && D.photos[key]) {
+    const img = new Image();
+    img.alt = label; img.loading = 'lazy';
+    img.onerror = () => { fig.innerHTML = fallback; };
+    img.src = D.photos[key];
+    fig.append(img);
+  } else fig.innerHTML = fallback;
+  return fig;
+}
+$('portraitSlot').append(photo('portrait', 'Atharv Mane', 'portrait'));
+
+$('eduList').innerHTML = D.education.map(x => `<li><span>${esc(x.school)}</span><b>${esc(x.score === 'cgpa' ? D.cgpa.overall + ' CGPA' : x.score)}</b></li>`).join('');
+$('cgpaPanel').innerHTML = D.cgpa.semesters.map(s => `<div class="sem"><div><span>${esc(s.name)} · ${s.credits} credits</span><b>${s.sgpa.toFixed(2)} SGPA</b></div><div class="bar" aria-hidden="true"><span style="width:${s.sgpa * 10}%"></span></div></div>`).join('') + `<p class="small">${D.cgpa.credits} credits completed</p>`;
+$('cgpaBtn').addEventListener('click', e => {
+  const open = $('cgpaPanel').hidden;
+  $('cgpaPanel').hidden = !open;
+  e.currentTarget.setAttribute('aria-expanded', open);
+  e.currentTarget.textContent = open ? 'Hide semester breakdown' : 'Show semester breakdown';
+});
+
+/* Trigger scroll reveals */
+observeReveals();
+
+/* Mobile menu */
+const menuBtn = $('menuBtn'), navList = $('navList');
+const setMenu = open => { navList.classList.toggle('open', open); menuBtn.setAttribute('aria-expanded', open); };
+menuBtn.addEventListener('click', () => setMenu(!navList.classList.contains('open')));
+navList.addEventListener('click', e => { if (e.target.closest('a')) setMenu(false); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && navList.classList.contains('open')) { setMenu(false); menuBtn.focus(); } });
+
+/* Copy email */
+let toastTimer;
+function toast(msg) {
+  $('toast').textContent = msg;
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => { $('toast').textContent = ''; }, 3000);
+}
+function copyEmail() {
+  const ta = document.createElement('textarea');
+  ta.value = D.email;
+  ta.style.position = 'fixed';
+  ta.style.opacity = '0';
+  document.body.append(ta);
+  ta.select();
+  let ok = false;
+  try { ok = document.execCommand('copy'); } catch {}
+  ta.remove();
+  toast(ok ? 'Email copied' : 'Please copy manually: ' + D.email);
+}
+$('copyBtn').addEventListener('click', copyEmail);
+
+/* Contact form */
+const form = $('form');
+function status(msg, type = '') { const s = $('formStatus'); s.className = type; s.textContent = msg; }
+form.addEventListener('submit', async e => {
+  e.preventDefault();
+  const fields = [$('fName'), $('fEmail'), $('fMessage')];
+  const [name, email, message] = fields.map(f => f.value.trim());
+  const bad = fields.filter(f => !f.value.trim() || (f.type === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.value.trim())));
+  fields.forEach(f => f.setAttribute('aria-invalid', bad.includes(f)));
+  if (bad.length) { status(!name || !email || !message ? 'Please fill in your name, email and message.' : 'Please check your email address.', 'err'); bad[0].focus(); return; }
+  if (form.elements._gotcha.value) return;
+
+  const mailto = `mailto:${D.email}?subject=${encodeURIComponent('Portfolio message from ' + name)}&body=${encodeURIComponent(message + '\n\nFrom: ' + name + ' <' + email + '>')}`;
+  const web3 = D.formEndpoint.includes('web3forms');
+  if (!D.formEndpoint || (web3 && !D.formAccessKey)) {
+    location.href = mailto;
+    status(`Opening your email app. Your message is not sent until you press send there. If nothing opens, write to ${D.email}.`);
+    return;
+  }
+  $('sendBtn').disabled = true;
+  status('Sending…');
+  const abort = new AbortController();
+  const timer = setTimeout(() => abort.abort(), 15000);
+  try {
+    const res = await fetch(D.formEndpoint, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify({ name, email, message, ...(web3 ? { access_key: D.formAccessKey } : {}) }),
+      signal: abort.signal
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok || data.success === false) throw new Error();
+    form.reset();
+    status('Message sent. Thank you!', 'ok');
+  } catch {
+    status('The message could not be sent. ', 'err');
+    const a = document.createElement('a');
+    a.href = mailto; a.textContent = 'Send it by email instead';
+    $('formStatus').append(a);
+  } finally {
+    clearTimeout(timer);
+    $('sendBtn').disabled = false;
+  }
+});
+</script>
+</body>
+</html>
