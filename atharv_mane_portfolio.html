@@ -1,0 +1,801 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Atharv Mane | Computer Engineering · AI/ML, Software, IoT</title>
+  <meta name="description" content="Atharv Ramchandra Mane, computer engineering student at VIT Pune. Projects and research in applied AI/ML, software engineering and IoT. Open to internships.">
+  <meta name="author" content="Atharv Ramchandra Mane">
+  <meta name="theme-color" content="#F5F6F8">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Atharv Mane | Building intelligent systems that solve real-world problems">
+  <meta property="og:description" content="Projects and research in applied AI/ML, software engineering and IoT.">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23111827'/%3E%3Ctext x='32' y='42' text-anchor='middle' font-family='Georgia,serif' font-size='28' fill='%23F5F6F8'%3EAM%3C/text%3E%3Ccircle cx='50' cy='50' r='5' fill='%231D4ED8'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #F5F6F8;
+      --surface: #FFFFFF;
+      --band: #ECEFF3;
+      --border: #D6DCE5;
+      --border-strong: #9AA5B4;
+      --ink: #111827;
+      --muted: #4B5563;
+      --accent: #1D4ED8;
+      --accent-soft: #EFF4FF;
+      --accent-dark: #1E3A8A;
+      --green: #166534;
+      --green-soft: #DCFCE7;
+      --amber: #92400E;
+      --amber-soft: #FEF3C7;
+      --serif: 'Instrument Serif', Georgia, serif;
+      --sans: 'Inter', system-ui, -apple-system, sans-serif;
+      --mono: 'JetBrains Mono', ui-monospace, monospace;
+      --radius: 8px;
+      --radius-sm: 6px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 84px; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font: 400 15.5px/1.65 var(--sans);
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+    img { max-width: 100%; display: block; }
+    a { color: inherit; }
+    button, input, textarea { font: inherit; color: inherit; }
+    button { cursor: pointer; }
+    [hidden] { display: none !important; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+    h1, h2, h3 { font-weight: 600; line-height: 1.18; margin: 0; letter-spacing: -.02em; }
+    h1 { font-family: var(--serif); font-weight: 400; letter-spacing: -.01em; }
+    h2 { font-size: clamp(1.65rem, 3vw, 2.2rem); }
+    h3 { font-size: 1.18rem; }
+    p { margin: .55rem 0 0; }
+
+    .wrap { width: min(1100px, 100% - 2.5rem); margin-inline: auto; }
+    .section { padding: 4.5rem 0; }
+    .band { background: var(--band); border-block: 1px solid var(--border); }
+    .eyebrow {
+      font: 500 .72rem var(--mono);
+      text-transform: uppercase;
+      letter-spacing: .08em;
+      color: var(--accent);
+      margin: 0 0 .5rem;
+    }
+    .muted { color: var(--muted); }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+    }
+    .skip { position: absolute; left: -999px; top: 0; background: var(--ink); color: var(--surface); padding: .6rem 1rem; z-index: 100; }
+    .skip:focus { left: 1rem; top: 1rem; }
+    .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(245, 246, 248, .92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav { display: flex; align-items: center; justify-content: space-between; min-height: 62px; gap: 1rem; flex-wrap: wrap; }
+    .brand { font: 600 1rem var(--sans); text-decoration: none; letter-spacing: -.01em; display: flex; align-items: center; gap: .5rem; }
+    .brand::before { content: ""; width: 8px; height: 8px; background: var(--accent); border-radius: 2px; }
+    .nav ul { display: flex; gap: 1.5rem; list-style: none; margin: 0; padding: 0; font-size: .88rem; font-weight: 500; }
+    .nav ul a { text-decoration: none; color: var(--muted); display: block; padding: .3rem 0; transition: color .15s; }
+    .nav ul a:hover { color: var(--ink); }
+    #menuBtn { display: none; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: .38rem .8rem; font-size: .84rem; font-weight: 500; }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: .4rem;
+      padding: .65rem 1.15rem; border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong); background: var(--surface);
+      font-size: .88rem; font-weight: 500; text-decoration: none;
+      transition: background-color .15s, border-color .15s, color .15s;
+    }
+    .btn:hover { border-color: var(--ink); background: var(--band); }
+    .btn-dark { background: var(--ink); border-color: var(--ink); color: var(--surface); }
+    .btn-dark:hover { background: #1F2937; border-color: #1F2937; }
+    .btn-accent { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .btn-accent:hover { background: var(--accent-dark); border-color: var(--accent-dark); }
+    .btn-sm { padding: .4rem .8rem; font-size: .8rem; }
+    .row { display: flex; flex-wrap: wrap; gap: .65rem; align-items: center; }
+
+    /* Hero with subtle drafting grid */
+    .hero-wrap {
+      background-image:
+        linear-gradient(to right, rgba(17, 24, 39, .04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(17, 24, 39, .04) 1px, transparent 1px);
+      background-size: 32px 32px;
+      border-bottom: 1px solid var(--border);
+    }
+    .hero { display: grid; grid-template-columns: 7.5fr 4.5fr; gap: 3rem; align-items: center; padding: 4.5rem 0 4rem; }
+    .badge {
+      display: inline-flex; align-items: center; gap: .5rem;
+      padding: .28rem .75rem; border: 1px solid var(--border); border-radius: 4px;
+      background: var(--surface); font: 500 .72rem var(--mono); color: var(--green);
+    }
+    .badge::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--green); flex: none; }
+    .hero h1 { font-size: clamp(2.6rem, 5.2vw, 4.1rem); line-height: 1.06; margin: 1.2rem 0 0; }
+    .hero .lead { font-size: 1.05rem; color: var(--muted); max-width: 35rem; margin-top: 1.15rem; }
+    .hero .row { margin-top: 1.6rem; }
+    .textlinks { display: flex; flex-wrap: wrap; gap: 1.2rem; margin-top: 1.1rem; font: 500 .78rem var(--mono); color: var(--muted); }
+    .textlinks a:hover { color: var(--accent); }
+
+    .snapshot { padding: 1.5rem; }
+    .stats { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; margin-top: .85rem; }
+    .stat { background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: .95rem; }
+    .stat b { display: block; font: 600 1.7rem/1.1 var(--mono); color: var(--ink); letter-spacing: -.03em; }
+    .stat span { font: 500 .68rem var(--mono); text-transform: uppercase; color: var(--muted); letter-spacing: .04em; display: block; margin-top: .25rem; }
+
+    .exploring { border-bottom: 1px solid var(--border); background: var(--surface); padding: .75rem 0; font-size: .88rem; }
+    .exploring p { margin: 0; }
+    .exploring strong { font: 500 .7rem var(--mono); text-transform: uppercase; letter-spacing: .08em; color: var(--accent); margin-right: .75rem; }
+
+    /* Projects */
+    .head { display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 1.2rem; margin-bottom: 1.8rem; }
+    .filter {
+      border: 1px solid var(--border); background: var(--surface);
+      border-radius: 4px; padding: .4rem .85rem; font: 500 .74rem var(--mono); color: var(--muted);
+      transition: all .15s;
+    }
+    .filter:hover { border-color: var(--ink); color: var(--ink); }
+    .filter[aria-pressed="true"] { background: var(--ink); color: var(--surface); border-color: var(--ink); }
+
+    .grid12 { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 1.25rem; }
+    .s6 { grid-column: span 6; }
+    .s12 { grid-column: span 12; }
+
+    .project {
+      position: relative; display: flex; flex-direction: column; overflow: hidden;
+      transition: border-color .2s, transform .2s;
+    }
+    .project:hover, .project:focus-within { border-color: var(--accent); transform: translateY(-2px); }
+    .featured { display: grid; grid-template-columns: 5fr 7fr; }
+    .preview { height: 165px; border-bottom: 1px solid var(--border); display: grid; place-items: center; overflow: hidden; background: #F0F3F7; }
+    .featured .preview { height: 100%; min-height: 220px; border-bottom: 0; border-right: 1px solid var(--border); }
+    .preview svg { width: 100%; height: 100%; max-width: 360px; }
+    .preview img { width: 100%; height: 100%; object-fit: cover; }
+
+    .body { padding: 1.35rem; display: flex; flex-direction: column; flex: 1; }
+    .meta { display: flex; justify-content: space-between; gap: .5rem; flex-wrap: wrap; font: 500 .68rem var(--mono); text-transform: uppercase; letter-spacing: .05em; color: var(--muted); margin-bottom: .55rem; }
+    .status { color: var(--accent); }
+    .project h3 button { all: unset; cursor: pointer; }
+    .project h3 button::after { content: ""; position: absolute; inset: 0; }
+    .project h3 button:focus-visible::after { outline: 2px solid var(--accent); outline-offset: -2px; border-radius: var(--radius); }
+    .project .body > p { font-size: .92rem; color: var(--muted); }
+    .chips { display: flex; flex-wrap: wrap; gap: .38rem; list-style: none; padding: 0; margin: 1rem 0 0; }
+    .chips li { font: 400 .7rem var(--mono); border: 1px solid var(--border); background: var(--bg); color: var(--ink); border-radius: 4px; padding: .16rem .55rem; }
+    .project .chips { margin-top: auto; padding-top: 1.1rem; }
+    .empty { grid-column: 1 / -1; text-align: center; padding: 2.5rem; }
+
+    /* Research */
+    .research { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; }
+    .research article { padding: 1.5rem; }
+    .tag { display: inline-block; font: 500 .68rem var(--mono); border: 1px solid currentColor; border-radius: 4px; padding: .15rem .6rem; margin-bottom: .75rem; text-transform: uppercase; letter-spacing: .04em; }
+    .tag.published { color: var(--green); background: var(--green-soft); border-color: #BBF7D0; }
+    .tag.submitted { color: var(--amber); background: var(--amber-soft); border-color: #FDE68A; }
+    .small { font: 400 .75rem var(--mono); color: var(--muted); }
+
+    /* Skills & experience */
+    .four { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; }
+    .four > div { padding: 1.2rem; }
+    .four h3 { font-size: 1rem; }
+    .four .chips { margin-top: .75rem; }
+    .timeline { list-style: none; margin: 1.8rem 0 0; padding: 0; border-left: 2px solid var(--border-strong); }
+    .timeline li { position: relative; padding: 0 0 1.6rem 1.4rem; }
+    .timeline li::before { content: ""; position: absolute; left: -6px; top: .45rem; width: 10px; height: 10px; border-radius: 2px; background: var(--accent); }
+
+    /* About */
+    .about { display: grid; grid-template-columns: 6fr 6fr; gap: 2.5rem; align-items: start; }
+    .photo { margin: 1.2rem 0 0; border: 1px dashed var(--border-strong); border-radius: var(--radius); background: var(--band); overflow: hidden; display: grid; place-items: center; aspect-ratio: 4/3; text-align: center; }
+    .photo.portrait { aspect-ratio: 4/5; max-width: 260px; }
+    .photo img { width: 100%; height: 100%; object-fit: cover; }
+    .photo svg { width: 38px; margin: 0 auto .4rem; color: var(--muted); }
+    .notes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin-top: 2rem; }
+    .notes article { padding: 1rem; }
+    .notes .photo { margin-top: 0; }
+    .notes h3 { font-size: 1rem; margin-top: .85rem; }
+    .notes p { font-size: .88rem; color: var(--muted); }
+    .edu { list-style: none; margin: 0; padding: 0; }
+    .edu li { display: flex; justify-content: space-between; gap: 1rem; padding: .8rem 0; border-bottom: 1px solid var(--border); font-size: .9rem; }
+    .edu b { font: 500 .82rem var(--mono); white-space: nowrap; color: var(--accent); }
+    .sem { margin-top: .9rem; font-size: .84rem; }
+    .sem div:first-child { display: flex; justify-content: space-between; gap: 1rem; }
+    .bar { height: 6px; background: var(--band); border-radius: 3px; overflow: hidden; margin-top: .3rem; }
+    .bar span { display: block; height: 100%; background: var(--accent); }
+    .note-line { font: 500 .8rem var(--mono); color: var(--accent-dark); margin-top: 1rem; }
+
+    /* Contact */
+    .contact { display: grid; grid-template-columns: 5fr 7fr; gap: 2.5rem; padding: 2rem; }
+    .fields { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    label { display: block; font: 500 .7rem var(--mono); text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin-bottom: .35rem; }
+    input, textarea { width: 100%; padding: .68rem .9rem; border-radius: var(--radius-sm); border: 1px solid var(--border-strong); background: var(--bg); }
+    input:focus, textarea:focus { background: var(--surface); border-color: var(--accent); outline: none; }
+    textarea { resize: vertical; }
+    [aria-invalid="true"] { border-color: #B91C1C; border-width: 2px; }
+    .full { margin: 1rem 0; }
+    .hp { position: absolute; left: -9999px; }
+    #formStatus:not(:empty) { margin: 0 0 1rem; padding: .7rem .9rem; border-radius: var(--radius-sm); border: 1px solid var(--border); background: var(--bg); font-size: .86rem; }
+    #formStatus.ok { border-color: var(--green); color: var(--green); background: var(--green-soft); }
+    #formStatus.err { border-color: #B91C1C; color: #991B1B; background: #FEE2E2; }
+    footer { padding: 1.8rem 0; border-top: 1px solid var(--border); font: 400 .75rem var(--mono); color: var(--muted); background: var(--surface); }
+
+    /* Modal */
+    dialog { width: min(680px, 100% - 2rem); max-height: 88vh; padding: 0; border: 1px solid var(--border-strong); border-radius: var(--radius); background: var(--surface); color: var(--ink); overflow: auto; overscroll-behavior: contain; }
+    dialog::backdrop { background: rgba(17, 24, 39, .55); backdrop-filter: blur(4px); }
+    .modal-head { position: sticky; top: 0; background: var(--surface); border-bottom: 1px solid var(--border); padding: 1.2rem 1.5rem; display: flex; justify-content: space-between; gap: 1rem; align-items: flex-start; z-index: 1; }
+    .modal-body { padding: 1.5rem; }
+    .modal-body h4 { font: 500 .7rem var(--mono); text-transform: uppercase; letter-spacing: .08em; color: var(--accent); margin: 1.5rem 0 .3rem; }
+    .modal-body p { margin-top: 0; font-size: .94rem; }
+    .modal-body ul.list { margin: 0; padding-left: 1.1rem; font-size: .94rem; }
+    .shot { height: 190px; border-radius: var(--radius-sm); overflow: hidden; border: 1px solid var(--border); display: grid; place-items: center; position: relative; background: #F0F3F7; }
+    .shot img { width: 100%; height: 100%; object-fit: cover; }
+    .shot svg { width: 100%; height: 100%; max-width: 380px; }
+    .todo { border: 1px dashed var(--accent); border-radius: 4px; padding: .45rem .7rem; font: 400 .74rem var(--mono); color: var(--accent-dark); background: var(--accent-soft); }
+    #toast { position: fixed; left: 50%; bottom: 1.5rem; transform: translateX(-50%); background: var(--ink); color: var(--surface); padding: .55rem 1rem; border-radius: var(--radius-sm); font: 400 .75rem var(--mono); z-index: 60; max-width: calc(100% - 2rem); text-align: center; }
+    #toast:empty { display: none; }
+
+    @media (max-width: 900px) {
+      .hero, .about, .contact, .featured { grid-template-columns: 1fr; }
+      .featured .preview { border-right: 0; border-bottom: 1px solid var(--border); height: 180px; }
+      .four { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .s6 { grid-column: span 12; }
+      #menuBtn { display: block; }
+      .js .nav ul { display: none; width: 100%; flex-direction: column; gap: .2rem; padding-bottom: .8rem; }
+      .js .nav ul.open { display: flex; }
+      .nav ul { flex-wrap: wrap; }
+    }
+    @media (max-width: 600px) {
+      .research, .notes, .fields, .four { grid-template-columns: 1fr; }
+      .section { padding: 3rem 0; }
+      .hero { padding: 2.8rem 0; }
+      .contact { padding: 1.3rem; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition: none !important; animation: none !important; }
+      .project:hover, .project:focus-within { transform: none; }
+    }
+  </style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header>
+  <nav class="wrap nav" aria-label="Primary">
+    <a class="brand" href="#main">Atharv Mane</a>
+    <button id="menuBtn" type="button" aria-expanded="false" aria-controls="navList">Menu</button>
+    <ul id="navList">
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#research">Research</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="main">
+  <!-- 1. Hero & snapshot -->
+  <div class="hero-wrap">
+    <div class="wrap hero">
+      <div>
+        <span class="badge">SY Computer Engineering · VIT Pune · Open for Internships</span>
+        <h1>Building intelligent systems that solve real-world problems.</h1>
+        <p class="lead">I'm Atharv. I work across applied AI/ML, software engineering, research and IoT—from email threat detection and routing simulators to ESP32 hardware.</p>
+        <div class="row">
+          <a class="btn btn-dark" href="#projects">View Projects</a>
+          <a class="btn" id="resumeBtn" href="#contact">Download Resume</a>
+        </div>
+        <div class="textlinks" id="heroLinks"></div>
+        <noscript><p>JavaScript is off. Email me at <a href="mailto:maneatharv200@gmail.com">maneatharv200@gmail.com</a>.</p></noscript>
+      </div>
+      <aside class="card snapshot" aria-label="Snapshot">
+        <p class="eyebrow">Snapshot</p>
+        <div class="stats" id="stats"></div>
+      </aside>
+    </div>
+  </div>
+
+  <div class="exploring"><div class="wrap"><p><strong>Currently exploring</strong><span id="exploring"></span></p></div></div>
+
+  <!-- 2. Selected projects -->
+  <section class="section wrap" id="projects" aria-labelledby="h-projects">
+    <div class="head">
+      <div>
+        <p class="eyebrow">Selected projects</p>
+        <h2 id="h-projects">Things I've built and designed</h2>
+        <p class="muted">Select any project for the problem statement, architecture and results.</p>
+      </div>
+      <div class="row" id="filters" role="group" aria-label="Filter projects"></div>
+    </div>
+    <p class="sr-only" id="filterStatus" aria-live="polite"></p>
+    <div class="grid12" id="grid"></div>
+  </section>
+
+  <!-- 3. Research -->
+  <section class="section band" id="research" aria-labelledby="h-research">
+    <div class="wrap">
+      <p class="eyebrow">Research</p>
+      <h2 id="h-research">Papers &amp; manuscripts</h2>
+      <p class="muted">Each item is labelled with its actual publication status.</p>
+      <div class="research" id="researchList" style="margin-top:1.8rem"></div>
+    </div>
+  </section>
+
+  <!-- 4. Skills -->
+  <section class="section wrap" id="skills" aria-labelledby="h-skills">
+    <p class="eyebrow">Technical skills</p>
+    <h2 id="h-skills">What I work with</h2>
+    <div class="four" id="skillList" style="margin-top:1.8rem"></div>
+  </section>
+
+  <!-- 5. Experience -->
+  <section class="section band" id="experience" aria-labelledby="h-exp">
+    <div class="wrap">
+      <p class="eyebrow">Experience, leadership &amp; achievements</p>
+      <h2 id="h-exp">Beyond coursework</h2>
+      <ul class="timeline" id="expList"></ul>
+    </div>
+  </section>
+
+  <!-- 6. About -->
+  <section class="section wrap" id="about" aria-labelledby="h-about">
+    <div class="about">
+      <div>
+        <p class="eyebrow">About</p>
+        <h2 id="h-about">Curious by default, hands-on by habit.</h2>
+        <p class="muted">I'm based in Pune and originally from Patan, Satara. I like learning how real systems behave under constraints, whether that's a network dropping packets or a sensor on a breadboard giving noisy readings.</p>
+        <p class="muted">Away from the screen, it's early treks in the Sahyadris and Lippan art at home.</p>
+        <p class="note-line">// currently: preparing for GATE 2027 (CS &amp; IT)</p>
+        <div id="portraitSlot"></div>
+      </div>
+      <div class="card" style="padding:1.5rem">
+        <h3>Education</h3>
+        <ul class="edu" id="eduList"></ul>
+        <button class="btn btn-sm" id="cgpaBtn" type="button" aria-expanded="false" aria-controls="cgpaPanel" style="margin-top:1rem">Show semester breakdown</button>
+        <div id="cgpaPanel" hidden></div>
+      </div>
+    </div>
+    <div class="notes" id="noteList"></div>
+  </section>
+
+  <!-- 7. Contact -->
+  <section class="wrap" id="contact" aria-labelledby="h-contact" style="padding-bottom:4.5rem">
+    <div class="card contact">
+      <div>
+        <p class="eyebrow">Contact</p>
+        <h2 id="h-contact">Let's talk.</h2>
+        <p class="muted">I'm open to internships in software engineering, applied AI/ML and embedded or systems research.</p>
+        <p><a id="emailLink" style="font-family:var(--mono);font-size:.88rem;color:var(--accent)"></a></p>
+        <button class="btn btn-sm" id="copyBtn" type="button">Copy email</button>
+        <div class="textlinks" id="contactLinks"></div>
+      </div>
+      <form id="form" novalidate>
+        <div class="fields">
+          <div><label for="fName">Name</label><input id="fName" name="name" autocomplete="name" required></div>
+          <div><label for="fEmail">Email</label><input id="fEmail" name="email" type="email" autocomplete="email" required></div>
+        </div>
+        <div class="full"><label for="fMessage">Message</label><textarea id="fMessage" name="message" rows="5" required></textarea></div>
+        <input class="hp" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <p id="formStatus" role="status"></p>
+        <button class="btn btn-accent" id="sendBtn" type="submit">Send message</button>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap">© <span id="year"></span> Atharv Ramchandra Mane · Pune, India</div></footer>
+
+<dialog id="modal" aria-labelledby="modalTitle">
+  <div class="modal-head">
+    <div><p class="eyebrow" id="modalMeta"></p><h3 id="modalTitle"></h3></div>
+    <button class="btn btn-sm" id="closeBtn" type="button">Close</button>
+  </div>
+  <div class="modal-body" id="modalBody"></div>
+</dialog>
+<div id="toast" role="status"></div>
+
+<script>
+/* =====================================================================
+   PORTFOLIO_DATA: edit your details here.
+   Open the page with ?edit at the end of the URL to highlight blanks.
+   ===================================================================== */
+const PORTFOLIO_DATA = {
+  email: 'maneatharv200@gmail.com',
+
+  links: {
+    github: 'https://github.com/maneatharv200',
+    linkedin: '', // FILL: full profile URL
+    scholar: ''   // FILL: Google Scholar profile URL
+  },
+
+  resumeUrl: '',     // FILL: e.g. 'Atharv_Mane_Resume.pdf'
+  formEndpoint: '',  // FILL: Formspree / Web3Forms endpoint
+  formAccessKey: '', // FILL: Web3Forms only
+
+  photos: {
+    portrait: '',
+    desk: '',
+    hardware: '',
+    trek: ''
+  },
+
+  cgpa: {
+    overall: '8.98',
+    credits: 62,
+    semesters: [
+      { name: 'Semester 1', credits: 20, sgpa: 9.00 },
+      { name: 'Semester 2', credits: 20, sgpa: 9.60 },
+      { name: 'Semester 3', credits: 22, sgpa: 8.41 }
+    ]
+  },
+
+  education: [
+    { school: 'Vishwakarma Institute of Technology, Pune · B.Tech Computer Engineering', score: 'cgpa' },
+    { school: "Parents' Association English School & Jr. College, Satara (HSC)", score: '82.5%' },
+    { school: 'Maharaja Sayajirao Vidyalaya, Satara (SSC)', score: '93.40%' }
+  ],
+
+  stats: [
+    { value: 'cgpa', label: 'CGPA' },
+    { value: '1', label: 'Published paper' },
+    { value: '1', label: 'Manuscript submitted' },
+    { value: '7', label: 'Projects' }
+  ],
+
+  exploring: 'Hybrid ML for email security · Network routing behaviour · ESP32 sensing',
+
+  projects: [
+    {
+      id: 'packet', title: 'Packet Routing Simulator', category: 'Systems & C++', status: 'Live demo', art: 'network',
+      summary: 'Simulates how packets find a route through a network, comparing routing algorithms and protocols.',
+      problem: 'Routing behaviour is hard to picture from textbook diagrams. This simulator makes path selection something you can run and inspect.',
+      architecture: 'C++20 and JavaScript. Dijkstra and Bellman-Ford; OSPF, RIP and ECMP routing; QoS; RPKI route origin validation (RFC 6811).',
+      results: ['Covers link-state and distance-vector approaches', 'Includes ECMP, QoS and RPKI (RFC 6811)'],
+      tech: ['C++20', 'JavaScript', 'Dijkstra', 'Bellman-Ford', 'OSPF', 'RIP'],
+      role: '', learned: '', screenshot: '',
+      github: 'https://github.com/maneatharv200/packetsimulator',
+      demo: 'https://packetsimulator.vercel.app/',
+      paper: ''
+    },
+    {
+      id: 'spamshield', title: 'SpamShield AI', category: 'AI/ML & Web', status: 'Manuscript submitted', art: 'shield',
+      summary: 'Email threat detection that combines classical ML classifiers with LLM-based semantic analysis.',
+      problem: 'Keyword filters miss messages that are worded carefully but are still malicious.',
+      architecture: 'TF-IDF features with Naive Bayes, Random Forest and XGBoost; Gemini API for semantic analysis; FastAPI backend, React frontend, SQLite, Gmail API.',
+      results: ['Paper ID 3487 submitted to ICNPCV 2026'],
+      tech: ['Python', 'XGBoost', 'Gemini API', 'FastAPI', 'React', 'SQLite'],
+      role: '', learned: '', screenshot: '', github: '', demo: '', paper: ''
+    },
+    {
+      id: 'tourism', title: 'Smart Tourism AI Framework', category: 'AI/ML & Web', status: 'Published', art: 'route',
+      summary: 'Context-aware navigation, safety support and a Gemini Pro chatbot, evaluated with a usability study.',
+      problem: 'Travellers juggle separate apps for maps, weather and safety advisories.',
+      architecture: 'FastAPI and PostgreSQL, with Google Maps, OpenWeather and Gemini Pro. Options are ranked with a weighted sum scoring model.',
+      results: ['System Usability Scale (SUS) score of 84.5', 'Published in Springer LNNS (ICTCS 2026), Paper ID 516'],
+      tech: ['FastAPI', 'PostgreSQL', 'Gemini Pro', 'Google Maps API', 'OpenWeather API'],
+      role: '', learned: '', screenshot: '', github: '', demo: '', paper: ''
+    },
+    {
+      id: 'grain', title: 'Smart Grain Guardian', category: 'IoT & Hardware', status: 'Hardware project', art: 'grain',
+      summary: 'ESP32 grain storage monitor that listens for insects and tracks air quality, temperature and humidity.',
+      problem: 'Pest activity and damp conditions in stored grain can go unnoticed until the damage is visible.',
+      architecture: 'ESP32 with acoustic insect detection, MQ-135 gas sensor and DHT22; automated ventilation and a monitoring dashboard.',
+      results: ['Acoustic, gas and climate sensing in one unit', 'Automated ventilation with a dashboard'],
+      tech: ['ESP32', 'Acoustic sensing', 'MQ-135', 'DHT22'],
+      role: '', learned: '', screenshot: '', github: '', demo: '', paper: ''
+    },
+    {
+      id: 'sudoku', title: 'Sudoku Generator & Solver', category: 'Systems & C++', status: 'Web app', art: 'sudoku',
+      summary: 'Puzzle web app with backtracking generation and solving, undo/redo and pencil-mark notes.',
+      problem: 'Pair a deterministic solving algorithm with the comforts players expect, such as notes and history.',
+      architecture: 'JavaScript, HTML and CSS with no dependencies. Constraint backtracking, plus a move history stack.',
+      results: ['Generates and solves puzzles', 'Full undo/redo and candidate notes'],
+      tech: ['JavaScript', 'HTML/CSS', 'Backtracking'],
+      role: '', learned: '', screenshot: '', github: '', demo: '', paper: ''
+    },
+    {
+      id: 'ev', title: 'Peer-to-Peer Residential EV Charging', category: 'AI/ML & Web', status: 'System design concept', art: 'charge',
+      summary: 'A design for sharing idle 7.2 kW home chargers in gated societies using QR visitor passes.',
+      problem: 'Home chargers can sit idle while visitors nearby struggle to find reliable AC charging.',
+      architecture: 'Design around OCPP 1.6 / 2.0 chargers, with a QR access pass flow through society apps such as MyGate or NoBrokerHood.',
+      results: ['Designed for 7.2 kW AC wallbox chargers'],
+      tech: ['OCPP', 'QR access passes', 'System design'],
+      role: '', learned: '', screenshot: '', github: '', demo: '', paper: ''
+    },
+    {
+      id: 'medical', title: 'Medical Discharge & Rx Extractor', category: 'AI/ML & Web', status: 'Hackathon prototype', art: 'document',
+      summary: 'Turns discharge summaries and prescriptions into structured data using Gemini 2.5 Flash.',
+      problem: 'Dense handwritten or PDF discharge notes are hard to turn into a clear medication schedule.',
+      architecture: 'Python CLI / API prototype using multimodal parsing with Gemini 2.5 Flash and structured JSON output.',
+      results: ['Built for the AISSMS Hackathon'],
+      tech: ['Python', 'Gemini 2.5 Flash', 'Prompt engineering', 'JSON'],
+      role: '', learned: '', screenshot: '', github: '', demo: '', paper: ''
+    }
+  ],
+
+  research: [
+    {
+      type: 'published', label: 'Published paper', title: 'Smart Tourism AI Framework',
+      meta: 'Springer LNNS · ICTCS 2026 · Paper ID 516',
+      text: 'Context-aware navigation, safety support and generative AI, with weighted sum scoring and a SUS 84.5 usability evaluation.',
+      url: ''
+    },
+    {
+      type: 'submitted', label: 'Submitted manuscript', title: 'SpamShield AI',
+      meta: 'ICNPCV 2026 · Paper ID 3487',
+      text: 'Hybrid machine learning and semantic analysis for email threat detection.',
+      url: ''
+    }
+  ],
+
+  skills: {
+    'Programming': ['C++', 'Python', 'JavaScript'],
+    'AI/ML': ['Naive Bayes', 'Random Forest', 'XGBoost', 'TF-IDF', 'Gemini API'],
+    'Backend': ['FastAPI', 'REST integrations', 'Gmail API'],
+    'Frontend': ['React', 'HTML', 'CSS'],
+    'Databases': ['PostgreSQL', 'SQLite'],
+    'Systems': ['Routing algorithms', 'Network simulation', 'Backtracking'],
+    'IoT': ['ESP32', 'DHT22', 'MQ-135', 'OLED', 'Soldering'],
+    'Research': ['Paper writing', 'Usability evaluation (SUS)', 'System design']
+  },
+
+  experience: [
+    { title: 'Function Execution Head', org: 'SWD Committee, VIT Pune', detail: '' },
+    { title: 'Active contributor', org: 'IEEE Student Branch', detail: '' },
+    { title: 'Hackathon participant', org: 'AISSMS Hackathon', detail: 'Built a medical discharge and prescription extractor prototype.' },
+    { title: 'Shortlisted', org: 'Cummins Nurturing Brilliance Scholarship', detail: '' }
+  ],
+
+  notes: [
+    { photo: 'desk', title: 'On the desk', text: 'Flashcards, an ESP32 breadboard and a half-finished cup of chai.' },
+    { photo: 'hardware', title: 'Tinkering', text: 'Wiring up sensors and finding out why the readings look odd.' },
+    { photo: 'trek', title: 'Sahyadri weekends', text: 'Early climbs up Sinhagad and around Matheran to reset from screens.' }
+  ]
+};
+
+/* ================= Rendering ================= */
+const D = PORTFOLIO_DATA;
+const EDIT = new URLSearchParams(location.search).has('edit');
+document.documentElement.classList.add('js');
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const todo = name => EDIT ? `<div class="todo">FILL: ${esc(name)}</div>` : '';
+const chips = list => `<ul class="chips">${list.map(t => `<li>${esc(t)}</li>`).join('')}</ul>`;
+const ext = (url, label, cls = '') => `<a class="${cls}" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(label)} ↗</a>`;
+const val = v => v === 'cgpa' ? D.cgpa.overall : v;
+
+/* Minimal technical schematic diagrams */
+const ART = {
+  network: '<path d="M60 75L130 35L200 85L300 45M60 75L130 115L200 85L300 110M130 35V115" stroke="#1D4ED8" stroke-width="2"/><g fill="#111827"><circle cx="60" cy="75" r="8"/><circle cx="130" cy="35" r="6"/><circle cx="130" cy="115" r="6"/><circle cx="200" cy="85" r="8"/><circle cx="300" cy="45" r="6"/><circle cx="300" cy="110" r="6"/></g>',
+  shield: '<path d="M180 25L225 42V78Q220 112 180 128Q140 112 135 78V42Z" fill="#FFFFFF" stroke="#111827" stroke-width="2"/><path d="M160 76L175 90L203 60" stroke="#1D4ED8" stroke-width="4.5"/><path d="M55 55H105M70 75H115M55 95H105M255 55H305M245 75H290M255 95H305" stroke="#9AA5B4" stroke-width="2.5"/>',
+  route: '<path d="M55 108C95 45 165 120 215 62S285 62 310 40" stroke="#1D4ED8" stroke-width="2.5" stroke-dasharray="6 6"/><circle cx="55" cy="108" r="7" fill="#111827"/><circle cx="215" cy="62" r="8" fill="#1D4ED8"/><circle cx="310" cy="40" r="7" fill="#166534"/>',
+  grain: '<path d="M110 55L150 25L190 55V125H110Z" fill="#FFFFFF" stroke="#111827" stroke-width="2"/><g fill="#1D4ED8"><ellipse cx="132" cy="105" rx="5.5" ry="9"/><ellipse cx="150" cy="90" rx="5.5" ry="9"/><ellipse cx="168" cy="105" rx="5.5" ry="9"/></g><path d="M208 60Q222 75 208 90M224 48Q250 75 224 102M240 36Q276 75 240 114" stroke="#4B5563" stroke-width="2.5"/>',
+  sudoku: '<rect x="128" y="23" width="104" height="104" rx="4" fill="#FFFFFF" stroke="#111827" stroke-width="2"/><path d="M163 23V127M197 23V127M128 58H232M128 92H232" stroke="#9AA5B4"/><g fill="#1D4ED8" font-family="monospace" font-size="19" font-weight="600" text-anchor="middle"><text x="145" y="47">5</text><text x="180" y="81">9</text><text x="215" y="115">3</text></g>',
+  charge: '<rect x="85" y="35" width="72" height="85" rx="6" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="2"/><path d="M126 52L108 80H122L116 102L136 72H122Z" fill="#1D4ED8"/><path d="M157 77C190 77 190 55 225 55" stroke="#4B5563" stroke-width="2.5" stroke-dasharray="5 5"/><rect x="225" y="32" width="48" height="48" rx="4" fill="#FFFFFF" stroke="#111827" stroke-width="2"/><path d="M235 42h10v10h-10zM253 42h10v10h-10zM235 60h10v10h-10zM253 60h4v4h-4zM259 66h4v4h-4z" fill="#111827"/>',
+  document: '<rect x="105" y="22" width="70" height="106" rx="4" fill="#FFFFFF" stroke="#111827" stroke-width="2"/><path d="M120 48H160M120 66H154M120 84H160M120 102H145" stroke="#1D4ED8" stroke-width="2.5"/><path d="M187 75H211M204 68L212 75L204 82" stroke="#111827" stroke-width="2"/><g fill="#111827" font-family="monospace" font-size="28"><text x="225" y="84">{ }</text></g>'
+};
+const art = name => `<svg viewBox="0 0 360 150" fill="none" aria-hidden="true">${ART[name] || ''}</svg>`;
+const media = p => art(p.art) + (p.screenshot ? `<img src="${esc(p.screenshot)}" alt="Screenshot of ${esc(p.title)}" style="position:absolute;inset:0" onerror="this.remove()">` : '');
+
+/* Hero, links, resume */
+$('stats').innerHTML = D.stats.map(s => `<div class="stat"><b>${esc(val(s.value))}</b><span>${esc(s.label)}</span></div>`).join('');
+$('exploring').textContent = D.exploring;
+const LINK_NAMES = { github: 'GitHub', linkedin: 'LinkedIn', scholar: 'Google Scholar' };
+const socials = Object.entries(LINK_NAMES).map(([k, n]) => D.links[k] ? ext(D.links[k], n) : (EDIT ? `<span class="todo">FILL: links.${k}</span>` : '')).join('');
+$('heroLinks').innerHTML = socials + '<a href="#contact">Contact ↓</a>';
+$('contactLinks').innerHTML = socials;
+const resume = $('resumeBtn');
+if (D.resumeUrl) { resume.href = D.resumeUrl; resume.setAttribute('download', ''); }
+else {
+  resume.textContent = 'Request Resume';
+  resume.href = `mailto:${D.email}?subject=${encodeURIComponent('Resume request')}`;
+  if (EDIT) resume.insertAdjacentHTML('afterend', todo('resumeUrl'));
+}
+$('emailLink').textContent = D.email;
+$('emailLink').href = 'mailto:' + D.email;
+$('year').textContent = new Date().getFullYear();
+
+/* Projects */
+const FILTERS = ['All', 'AI/ML & Web', 'Systems & C++', 'IoT & Hardware'];
+$('filters').innerHTML = FILTERS.map((f, i) => `<button type="button" class="filter" data-filter="${esc(f)}" aria-pressed="${i === 0}">${esc(f)}</button>`).join('');
+
+function renderProjects(filter) {
+  const all = filter === 'All';
+  const list = D.projects.filter(p => all || p.category === filter);
+  $('grid').innerHTML = list.length ? list.map((p, i) => {
+    const isFeatured = all && i === 0;
+    const span = isFeatured ? 's12 featured' : 's6';
+    return `<article class="card project ${span}">
+      <div class="preview" style="position:relative">${media(p)}</div>
+      <div class="body">
+        <div class="meta"><span>${esc(p.category)}</span><span class="status">${esc(p.status)}</span></div>
+        <h3><button type="button" data-id="${p.id}" aria-haspopup="dialog">${esc(p.title)}</button></h3>
+        <p>${esc(p.summary)}</p>
+        ${chips(p.tech.slice(0, 4))}
+      </div>
+    </article>`;
+  }).join('') : '<div class="card empty"><h3>Nothing here yet</h3><p class="muted">Try another filter.</p></div>';
+  $('filterStatus').textContent = `${list.length} projects shown`;
+}
+$('filters').addEventListener('click', e => {
+  const b = e.target.closest('button');
+  if (!b) return;
+  [...$('filters').children].forEach(x => x.setAttribute('aria-pressed', x === b));
+  renderProjects(b.dataset.filter);
+});
+renderProjects('All');
+
+/* Modal */
+const modal = $('modal');
+let opener = null;
+$('grid').addEventListener('click', e => {
+  const b = e.target.closest('button[data-id]');
+  if (!b) return;
+  const p = D.projects.find(x => x.id === b.dataset.id);
+  opener = b;
+  $('modalMeta').textContent = `${p.category} · ${p.status}`;
+  $('modalTitle').textContent = p.title;
+  const section = (h, html) => html ? `<h4>${h}</h4>${html}` : '';
+  const text = (v, key) => v ? `<p>${esc(v)}</p>` : todo(`projects.${p.id}.${key}`);
+  const links = [['github', 'GitHub'], ['demo', 'Demo'], ['paper', 'Paper']]
+    .map(([k, n]) => p[k] ? ext(p[k], n, 'btn btn-sm btn-dark') : todo(`projects.${p.id}.${k}`)).join('');
+  $('modalBody').innerHTML =
+    `<div class="shot">${media(p)}</div>` +
+    (p.screenshot ? '' : todo(`projects.${p.id}.screenshot`)) +
+    section('Problem', `<p>${esc(p.problem)}</p>`) +
+    section('Architecture / stack', `<p>${esc(p.architecture)}</p>${chips(p.tech)}`) +
+    section('My contribution', text(p.role, 'role')) +
+    section('Metrics / results', `<ul class="list">${p.results.map(r => `<li>${esc(r)}</li>`).join('')}</ul>`) +
+    section('What broke / what I learned', text(p.learned, 'learned')) +
+    `<div class="row" style="margin-top:1.5rem">${links || '<a class="btn btn-sm" href="#contact" data-close>Ask me about this project</a>'}</div>`;
+  modal.showModal();
+  modal.scrollTop = 0;
+  document.body.style.overflow = 'hidden';
+});
+$('closeBtn').addEventListener('click', () => modal.close());
+modal.addEventListener('click', e => {
+  if (e.target === modal) modal.close();
+  if (e.target.closest('[data-close]')) { opener = null; modal.close(); }
+});
+modal.addEventListener('keydown', e => {
+  if (e.key !== 'Tab') return;
+  const f = [...modal.querySelectorAll('button, a[href]')];
+  const first = f[0], last = f[f.length - 1];
+  if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+  else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+});
+modal.addEventListener('close', () => { document.body.style.overflow = ''; opener?.focus(); });
+
+/* Research, skills, experience */
+$('researchList').innerHTML = D.research.map(r => `<article class="card">
+  <span class="tag ${r.type}">${esc(r.label)}</span><h3>${esc(r.title)}</h3>
+  <p class="small">${esc(r.meta)}</p><p class="muted">${esc(r.text)}</p>
+  ${r.url ? `<p>${ext(r.url, 'View')}</p>` : todo('research link: ' + r.title)}</article>`).join('');
+$('skillList').innerHTML = Object.entries(D.skills).map(([k, v]) => `<div class="card"><h3>${esc(k)}</h3>${chips(v)}</div>`).join('');
+$('expList').innerHTML = D.experience.map(x => `<li><h3>${esc(x.title)}</h3><p class="small">${esc(x.org)}</p>${x.detail ? `<p class="muted">${esc(x.detail)}</p>` : todo('experience detail')}</li>`).join('');
+
+/* About */
+const CAMERA = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="3"/><path d="M8 7l1.5-3h5L16 7"/><circle cx="12" cy="13.5" r="3.5"/></svg>';
+function photo(key, label, cls = '') {
+  const fallback = `<div class="small">${CAMERA}${esc(label)}${todo('photos.' + key)}</div>`;
+  const fig = document.createElement('figure');
+  fig.className = 'photo ' + cls;
+  if (D.photos[key]) {
+    const img = new Image();
+    img.alt = label; img.loading = 'lazy';
+    img.onerror = () => { fig.innerHTML = fallback; };
+    img.src = D.photos[key];
+    fig.append(img);
+  } else fig.innerHTML = fallback;
+  return fig;
+}
+$('portraitSlot').append(photo('portrait', 'Atharv Mane', 'portrait'));
+D.notes.forEach(n => {
+  const a = document.createElement('article');
+  a.className = 'card';
+  a.innerHTML = `<h3>${esc(n.title)}</h3><p>${esc(n.text)}</p>`;
+  a.prepend(photo(n.photo, n.title));
+  $('noteList').append(a);
+});
+$('eduList').innerHTML = D.education.map(x => `<li><span>${esc(x.school)}</span><b>${esc(x.score === 'cgpa' ? D.cgpa.overall + ' CGPA' : x.score)}</b></li>`).join('');
+$('cgpaPanel').innerHTML = D.cgpa.semesters.map(s => `<div class="sem"><div><span>${esc(s.name)} · ${s.credits} credits</span><b>${s.sgpa.toFixed(2)} SGPA</b></div><div class="bar" aria-hidden="true"><span style="width:${s.sgpa * 10}%"></span></div></div>`).join('') + `<p class="small">${D.cgpa.credits} credits completed</p>`;
+$('cgpaBtn').addEventListener('click', e => {
+  const open = $('cgpaPanel').hidden;
+  $('cgpaPanel').hidden = !open;
+  e.currentTarget.setAttribute('aria-expanded', open);
+  e.currentTarget.textContent = open ? 'Hide semester breakdown' : 'Show semester breakdown';
+});
+
+/* Mobile menu */
+const menuBtn = $('menuBtn'), navList = $('navList');
+const setMenu = open => { navList.classList.toggle('open', open); menuBtn.setAttribute('aria-expanded', open); };
+menuBtn.addEventListener('click', () => setMenu(!navList.classList.contains('open')));
+navList.addEventListener('click', e => { if (e.target.closest('a')) setMenu(false); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && navList.classList.contains('open')) { setMenu(false); menuBtn.focus(); } });
+
+/* Copy email */
+let toastTimer;
+function toast(msg) {
+  $('toast').textContent = msg;
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => { $('toast').textContent = ''; }, 3000);
+}
+function copyEmail() {
+  const ta = document.createElement('textarea');
+  ta.value = D.email;
+  ta.style.position = 'fixed';
+  ta.style.opacity = '0';
+  document.body.append(ta);
+  ta.select();
+  let ok = false;
+  try { ok = document.execCommand('copy'); } catch {}
+  ta.remove();
+  toast(ok ? 'Email copied' : 'Please copy manually: ' + D.email);
+}
+$('copyBtn').addEventListener('click', copyEmail);
+
+/* Contact form */
+const form = $('form');
+function status(msg, type = '') { const s = $('formStatus'); s.className = type; s.textContent = msg; }
+form.addEventListener('submit', async e => {
+  e.preventDefault();
+  const fields = [$('fName'), $('fEmail'), $('fMessage')];
+  const [name, email, message] = fields.map(f => f.value.trim());
+  const bad = fields.filter(f => !f.value.trim() || (f.type === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.value.trim())));
+  fields.forEach(f => f.setAttribute('aria-invalid', bad.includes(f)));
+  if (bad.length) { status(!name || !email || !message ? 'Please fill in your name, email and message.' : 'Please check your email address.', 'err'); bad[0].focus(); return; }
+  if (form.elements._gotcha.value) return;
+
+  const mailto = `mailto:${D.email}?subject=${encodeURIComponent('Portfolio message from ' + name)}&body=${encodeURIComponent(message + '\n\nFrom: ' + name + ' <' + email + '>')}`;
+  const web3 = D.formEndpoint.includes('web3forms');
+  if (!D.formEndpoint || (web3 && !D.formAccessKey)) {
+    location.href = mailto;
+    status(`Opening your email app. Your message is not sent until you press send there. If nothing opens, write to ${D.email}.`);
+    return;
+  }
+  $('sendBtn').disabled = true;
+  status('Sending…');
+  const abort = new AbortController();
+  const timer = setTimeout(() => abort.abort(), 15000);
+  try {
+    const res = await fetch(D.formEndpoint, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify({ name, email, message, ...(web3 ? { access_key: D.formAccessKey } : {}) }),
+      signal: abort.signal
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok || data.success === false) throw new Error();
+    form.reset();
+    status('Message sent. Thank you!', 'ok');
+  } catch {
+    status('The message could not be sent. ', 'err');
+    const a = document.createElement('a');
+    a.href = mailto; a.textContent = 'Send it by email instead';
+    $('formStatus').append(a);
+  } finally {
+    clearTimeout(timer);
+    $('sendBtn').disabled = false;
+  }
+});
+</script>
+</body>
+</html>
