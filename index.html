@@ -10,6 +10,7 @@
   <meta property="og:type" content="website">
   <meta property="og:title" content="Atharv Mane | Building intelligent systems that solve real-world problems">
   <meta property="og:description" content="Projects and research in applied AI/ML, software engineering and IoT.">
+  <meta property="og:url" content="https://maneatharv200.github.io/portfolio/">
   <meta name="twitter:card" content="summary">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23111827'/%3E%3Ctext x='32' y='42' text-anchor='middle' font-family='Georgia,serif' font-size='28' fill='%23F5F6F8'%3EAM%3C/text%3E%3Ccircle cx='50' cy='50' r='5' fill='%231D4ED8'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -49,6 +50,7 @@
       -webkit-font-smoothing: antialiased;
       overflow-x: hidden;
     }
+    body.intro-lock { overflow: hidden; }
     img { max-width: 100%; display: block; }
     a { color: inherit; }
     button, input, textarea { font: inherit; color: inherit; }
@@ -82,15 +84,147 @@
     .skip:focus { left: 1rem; top: 1rem; }
     .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
+    /* ================= Opening Splash Screen ================= */
+    #intro {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      display: grid;
+      place-items: center;
+      background-color: #0F172A;
+      color: #F5F6F8;
+      background-image:
+        radial-gradient(circle at 75% 20%, rgba(29, 78, 216, .26), transparent 45%),
+        radial-gradient(circle at 20% 85%, rgba(30, 58, 138, .22), transparent 48%),
+        linear-gradient(to right, rgba(245, 246, 248, .05) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(245, 246, 248, .05) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px;
+      animation: introGrid 22s linear infinite;
+      transition: transform .75s cubic-bezier(.76, 0, .24, 1), opacity .55s ease;
+    }
+    #intro.exit {
+      transform: translateY(-100%);
+      opacity: 0;
+      pointer-events: none;
+    }
+    .intro-frame {
+      position: relative;
+      width: min(520px, calc(100% - 2.5rem));
+      padding: 2.6rem 2.2rem;
+      border: 1px solid rgba(214, 220, 229, .18);
+      border-radius: 10px;
+      background: rgba(17, 24, 39, .55);
+      backdrop-filter: blur(8px);
+      text-align: center;
+      box-shadow: 0 24px 64px -20px rgba(0, 0, 0, .55);
+    }
+    .intro-frame::before, .intro-frame::after {
+      content: "";
+      position: absolute;
+      width: 14px;
+      height: 14px;
+      border-color: #3B82F6;
+      border-style: solid;
+    }
+    .intro-frame::before { top: -1px; left: -1px; border-width: 2px 0 0 2px; border-top-left-radius: 10px; }
+    .intro-frame::after  { bottom: -1px; right: -1px; border-width: 0 2px 2px 0; border-bottom-right-radius: 10px; }
+
+    .intro-monogram {
+      width: 64px;
+      height: 64px;
+      margin: 0 auto 1.25rem;
+      display: grid;
+      place-items: center;
+      border-radius: 10px;
+      background: #111827;
+      border: 1px solid rgba(59, 130, 246, .55);
+      font: 400 1.85rem var(--serif);
+      color: #F5F6F8;
+      position: relative;
+      animation: fadeUp .55s cubic-bezier(.22, 1, .36, 1) both;
+    }
+    .intro-monogram::after {
+      content: "";
+      position: absolute;
+      bottom: 7px;
+      right: 7px;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #3B82F6;
+      animation: statusPulseBlue 1.8s infinite;
+    }
+    .intro-kicker {
+      font: 500 .7rem var(--mono);
+      text-transform: uppercase;
+      letter-spacing: .16em;
+      color: #93C5FD;
+      margin: 0;
+      animation: fadeUp .55s .12s cubic-bezier(.22, 1, .36, 1) both;
+    }
+    .intro-name {
+      font: 400 clamp(2.4rem, 7vw, 3.3rem)/1.06 var(--serif);
+      color: #F8FAFC;
+      margin: .5rem 0 0;
+      animation: fadeUp .6s .22s cubic-bezier(.22, 1, .36, 1) both;
+    }
+    .intro-sub {
+      font: 400 .9rem var(--sans);
+      color: #CBD5E1;
+      margin: .65rem auto 0;
+      max-width: 24rem;
+      animation: fadeUp .6s .32s cubic-bezier(.22, 1, .36, 1) both;
+    }
+    .intro-bar {
+      width: 100%;
+      height: 2px;
+      background: rgba(255, 255, 255, .12);
+      border-radius: 2px;
+      overflow: hidden;
+      margin: 1.8rem 0 1.1rem;
+    }
+    .intro-bar span {
+      display: block;
+      height: 100%;
+      background: linear-gradient(90deg, #3B82F6, #93C5FD);
+      transform-origin: left;
+      animation: introProgress 2.1s cubic-bezier(.4, 0, .2, 1) forwards;
+    }
+    .intro-enter {
+      background: transparent;
+      border: 1px solid rgba(147, 197, 253, .38);
+      color: #E2E8F0;
+      font: 500 .75rem var(--mono);
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      padding: .48rem 1rem;
+      border-radius: 4px;
+      transition: background-color .15s, border-color .15s;
+    }
+    .intro-enter:hover { background: rgba(29, 78, 216, .25); border-color: #93C5FD; }
+
     /* ================= Keyframe Animations ================= */
+    @keyframes introGrid {
+      from { background-position: 0 0, 0 0, 0 0, 0 0; }
+      to   { background-position: 0 0, 0 0, 36px 36px, 36px 36px; }
+    }
+    @keyframes introProgress {
+      from { transform: scaleX(0); }
+      to   { transform: scaleX(1); }
+    }
     @keyframes gridDrift {
       from { background-position: 0 0; }
-      to { background-position: 32px 32px; }
+      to   { background-position: 32px 32px; }
     }
     @keyframes statusPulse {
       0%   { box-shadow: 0 0 0 0 rgba(22, 101, 52, 0.5); }
       70%  { box-shadow: 0 0 0 7px rgba(22, 101, 52, 0); }
       100% { box-shadow: 0 0 0 0 rgba(22, 101, 52, 0); }
+    }
+    @keyframes statusPulseBlue {
+      0%   { box-shadow: 0 0 0 0 rgba(59, 130, 246, 0.6); }
+      70%  { box-shadow: 0 0 0 7px rgba(59, 130, 246, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(59, 130, 246, 0); }
     }
     @keyframes fadeUp {
       from { opacity: 0; transform: translateY(16px); }
@@ -260,8 +394,12 @@
     .four h3 { font-size: 1rem; }
     .four .chips { margin-top: .75rem; }
     .timeline { list-style: none; margin: 1.8rem 0 0; padding: 0; border-left: 2px solid var(--border-strong); }
-    .timeline li { position: relative; padding: 0 0 1.6rem 1.4rem; }
+    .timeline li { position: relative; padding: 0 0 1.8rem 1.5rem; }
+    .timeline li:last-child { padding-bottom: 0; }
     .timeline li::before { content: ""; position: absolute; left: -6px; top: .45rem; width: 10px; height: 10px; border-radius: 2px; background: var(--accent); }
+    .timeline .exp-top { display: flex; align-items: baseline; justify-content: space-between; gap: .75rem; flex-wrap: wrap; }
+    .timeline .exp-date { font: 500 .7rem var(--mono); color: var(--accent-dark); background: var(--accent-soft); border: 1px solid #BFDBFE; border-radius: 4px; padding: .12rem .5rem; }
+    .timeline p.small { margin-top: .25rem; }
 
     /* About */
     .about { display: grid; grid-template-columns: 6fr 6fr; gap: 2.5rem; align-items: start; }
@@ -331,6 +469,7 @@
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
       *, *::before, *::after { transition: none !important; animation: none !important; }
+      #intro { display: none !important; }
       .reveal { opacity: 1; transform: none; }
       .project:hover, .project:focus-within, .btn:hover, .stat:hover { transform: none; }
     }
@@ -338,6 +477,18 @@
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
+
+<!-- Opening Splash Screen -->
+<div id="intro" role="dialog" aria-modal="true" aria-label="Opening intro">
+  <div class="intro-frame">
+    <div class="intro-monogram">AM</div>
+    <p class="intro-kicker">Portfolio · Pune, India</p>
+    <p class="intro-name">Atharv Mane</p>
+    <p class="intro-sub">Computer Engineering · Applied AI/ML, Software Systems &amp; IoT</p>
+    <div class="intro-bar" aria-hidden="true"><span></span></div>
+    <button class="intro-enter" id="introSkip" type="button">Enter Portfolio →</button>
+  </div>
+</div>
 
 <header>
   <nav class="wrap nav" aria-label="Primary">
@@ -499,7 +650,7 @@ const PORTFOLIO_DATA = {
   formAccessKey: '', // FILL: Web3Forms only
 
   photos: {
-    portrait: 'my photo.jpeg' // FILL: e.g. 'portrait.jpg' (upload in same folder as index.html)
+    portrait: 'my photo.jpeg'
   },
 
   cgpa: {
@@ -590,12 +741,61 @@ const PORTFOLIO_DATA = {
   },
 
   experience: [
-    { title: 'Function Execution Head', org: 'SWD Committee, VIT Pune', detail: '' },
-    { title: 'Active contributor', org: 'IEEE Student Branch', detail: '' },
-    { title: 'Hackathon participant', org: 'AISSMS Hackathon', detail: 'Built a medical discharge and prescription extractor prototype.' },
-    { title: 'Shortlisted', org: 'Cummins Nurturing Brilliance Scholarship', detail: '' }
+    {
+      title: 'National Finalist — 7th of 1,051 Teams',
+      org: 'CodeZen India 2026',
+      date: '2026',
+      detail: 'Placed 7th nationally out of 1,051 participating teams in a competitive software engineering hackathon.'
+    },
+    {
+      title: 'Function Execution Head',
+      org: 'Social Welfare & Development (SWD) Committee, VIT Pune',
+      date: '2026',
+      detail: 'Coordinated end-to-end event operations, scheduling, and on-ground logistics for student-led social initiatives.'
+    },
+    {
+      title: 'Active Contributor',
+      org: 'IEEE Student Branch, VIT Pune',
+      date: '2026',
+      detail: 'Participated in technical initiatives, peer workshops, and collaborative engineering activities.'
+    },
+    {
+      title: 'Hackathon Participant',
+      org: 'AISSMS Hackathon',
+      date: 'Oct 2026',
+      detail: 'Built a rapid prototype using Python and the Gemini 2.5 Flash API to extract structured medication schedules and warnings from discharge summaries and prescriptions.'
+    }
   ]
 };
+
+/* ================= Opening Intro Controller ================= */
+const introEl = document.getElementById('intro');
+const skipBtn = document.getElementById('introSkip');
+let introTimer;
+
+function closeIntro() {
+  if (!introEl || introEl.classList.contains('exit')) return;
+  clearTimeout(introTimer);
+  introEl.classList.add('exit');
+  document.body.classList.remove('intro-lock');
+  try { sessionStorage.setItem('introSeen', '1'); } catch {}
+  setTimeout(() => { introEl.hidden = true; }, 800);
+}
+
+if (introEl) {
+  let seen = false;
+  try { seen = sessionStorage.getItem('introSeen') === '1'; } catch {}
+  if (seen || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    introEl.hidden = true;
+  } else {
+    document.body.classList.add('intro-lock');
+    introTimer = setTimeout(closeIntro, 2300);
+    skipBtn?.addEventListener('click', closeIntro);
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape' || e.key === 'Enter') closeIntro();
+    }, { once: true });
+  }
+}
 
 /* ================= Rendering ================= */
 const D = PORTFOLIO_DATA;
@@ -725,7 +925,11 @@ $('researchList').innerHTML = D.research.map(r => `<article class="card reveal">
   <p class="small">${esc(r.meta)}</p><p class="muted">${esc(r.text)}</p>
   ${r.url ? `<p>${ext(r.url, 'View')}</p>` : todo('research link: ' + r.title)}</article>`).join('');
 $('skillList').innerHTML = Object.entries(D.skills).map(([k, v], i) => `<div class="card reveal" style="transition-delay:${Math.min(i * 50, 300)}ms"><h3>${esc(k)}</h3>${chips(v)}</div>`).join('');
-$('expList').innerHTML = D.experience.map((x, i) => `<li class="reveal" style="transition-delay:${i * 70}ms"><h3>${esc(x.title)}</h3><p class="small">${esc(x.org)}</p>${x.detail ? `<p class="muted">${esc(x.detail)}</p>` : todo('experience detail')}</li>`).join('');
+$('expList').innerHTML = D.experience.map((x, i) => `<li class="reveal" style="transition-delay:${i * 70}ms">
+  <div class="exp-top"><h3>${esc(x.title)}</h3>${x.date ? `<span class="exp-date">${esc(x.date)}</span>` : ''}</div>
+  <p class="small">${esc(x.org)}</p>
+  ${x.detail ? `<p class="muted">${esc(x.detail)}</p>` : todo('experience detail')}
+</li>`).join('');
 
 /* About */
 const CAMERA = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="3"/><path d="M8 7l1.5-3h5L16 7"/><circle cx="12" cy="13.5" r="3.5"/></svg>';
